@@ -1,0 +1,190 @@
+{
+ "slug": "dataview-snapshot-burn",
+ "module": "dataview-snapshot-burn/src/snapshot",
+ "function": "burnNoteWithLocalEvaluator",
+ "cases": [
+  {
+   "name": "burn-table-query-below-source",
+   "args": [
+    "Projects/Overview.md",
+    "# Overview\n\n```dataview\nTABLE status, priority FROM \"Projects\" SORT priority ASC\n```\n<!-- dv-burn:start id=\"q1\" updated=\"2026-10-01T00:00:00Z\" -->\nold\n<!-- dv-burn:end -->",
+    [
+     {
+      "path": "Projects/Beta.md",
+      "name": "Beta",
+      "folder": "Projects",
+      "frontmatter": {
+       "status": "draft",
+       "priority": 2
+      },
+      "tags": [
+       "project"
+      ],
+      "tasks": []
+     },
+     {
+      "path": "Projects/Alpha.md",
+      "name": "Alpha",
+      "folder": "Projects",
+      "frontmatter": {
+       "status": "active",
+       "priority": 1
+      },
+      "tags": [
+       "project"
+      ],
+      "tasks": []
+     }
+    ],
+    {
+     "placement": "below",
+     "includeTimestamp": true,
+     "nowIso": "2026-11-26T12:00:00Z"
+    }
+   ],
+   "expected": {
+    "content": "# Overview\n\n```dataview\nTABLE status, priority FROM \"Projects\" SORT priority ASC\n```\n<!-- dv-burn:start id=\"q1\" updated=\"2026-11-26T12:00:00Z\" -->\n| File | status | priority |\n| --- | --- | --- |\n| [[Alpha]] | active | 1 |\n| [[Beta]] | draft | 2 |\n<!-- dv-burn:end -->",
+    "changed": true,
+    "burnedCount": 1,
+    "skippedCount": 0,
+    "errors": []
+   }
+  },
+  {
+   "name": "burn-list-query-with-tag-and-limit",
+   "args": [
+    "Reading/Index.md",
+    "```dataview\nLIST FROM #book LIMIT 1\n```\n<!-- dv-burn:start id=\"books\" -->\n<!-- dv-burn:end -->",
+    [
+     {
+      "path": "Reading/Dune.md",
+      "name": "Dune",
+      "folder": "Reading",
+      "frontmatter": {
+       "rating": 5
+      },
+      "tags": [
+       "book"
+      ],
+      "tasks": []
+     },
+     {
+      "path": "Reading/Foundation.md",
+      "name": "Foundation",
+      "folder": "Reading",
+      "frontmatter": {
+       "rating": 4
+      },
+      "tags": [
+       "book"
+      ],
+      "tasks": []
+     }
+    ],
+    {
+     "placement": "below",
+     "includeTimestamp": false,
+     "nowIso": "2026-11-26T12:00:00Z"
+    }
+   ],
+   "expected": {
+    "content": "```dataview\nLIST FROM #book LIMIT 1\n```\n<!-- dv-burn:start id=\"books\" -->\n- [[Dune]]\n<!-- dv-burn:end -->",
+    "changed": true,
+    "burnedCount": 1,
+    "skippedCount": 0,
+    "errors": []
+   }
+  },
+  {
+   "name": "burn-task-query-with-where-incomplete",
+   "args": [
+    "Projects/Tasks.md",
+    "```dataview\nTASK FROM \"Projects\" WHERE !completed\n```\n<!-- dv-burn:start id=\"tasks\" -->\n<!-- dv-burn:end -->",
+    [
+     {
+      "path": "Projects/Alpha.md",
+      "name": "Alpha",
+      "folder": "Projects",
+      "frontmatter": {},
+      "tags": [],
+      "tasks": [
+       {
+        "text": "Ship release",
+        "completed": false,
+        "line": 3,
+        "tags": []
+       },
+       {
+        "text": "Write brief",
+        "completed": true,
+        "line": 4,
+        "tags": []
+       }
+      ]
+     }
+    ],
+    {
+     "placement": "below",
+     "includeTimestamp": false,
+     "nowIso": "2026-11-26T12:00:00Z"
+    }
+   ],
+   "expected": {
+    "content": "```dataview\nTASK FROM \"Projects\" WHERE !completed\n```\n<!-- dv-burn:start id=\"tasks\" -->\n- [ ] Ship release ([[Alpha]])\n<!-- dv-burn:end -->",
+    "changed": true,
+    "burnedCount": 1,
+    "skippedCount": 0,
+    "errors": []
+   }
+  },
+  {
+   "name": "freeze-replace-mode-preserves-source-comment",
+   "args": [
+    "Projects/Frozen.md",
+    "```dataview\nLIST FROM \"Projects\"\n```\n<!-- dv-burn:start id=\"frz\" -->\n<!-- dv-burn:end -->",
+    [
+     {
+      "path": "Projects/Alpha.md",
+      "name": "Alpha",
+      "folder": "Projects",
+      "frontmatter": {},
+      "tags": [],
+      "tasks": []
+     }
+    ],
+    {
+     "placement": "replace",
+     "includeTimestamp": true,
+     "nowIso": "2026-11-26T12:00:00Z"
+    }
+   ],
+   "expected": {
+    "content": "<!-- dv-burn:start id=\"frz\" updated=\"2026-11-26T12:00:00Z\" frozen=\"true\" -->\n<!-- dv-burn:source\nLIST FROM \"Projects\"\n-->\n- [[Alpha]]\n<!-- dv-burn:end -->",
+    "changed": true,
+    "burnedCount": 1,
+    "skippedCount": 0,
+    "errors": []
+   }
+  },
+  {
+   "name": "no-dataview-blocks-returns-unchanged",
+   "args": [
+    "Notes/Plain.md",
+    "# Plain note\n\nJust text.\n",
+    [],
+    {
+     "placement": "below",
+     "includeTimestamp": true,
+     "nowIso": "2026-11-26T12:00:00Z"
+    }
+   ],
+   "expected": {
+    "content": "# Plain note\n\nJust text.\n",
+    "changed": false,
+    "burnedCount": 0,
+    "skippedCount": 0,
+    "errors": []
+   }
+  }
+ ]
+}

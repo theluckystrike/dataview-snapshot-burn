@@ -1,0 +1,15 @@
+{
+	"id": "dataview-snapshot-burn",
+	"name": "Dataview Snapshot Burn",
+	"version": "1.0.0",
+	"changes": [],
+	"tip": "Place your cursor inside any dataview code block and run \"Burn query at cursor\" or \"Burn all queries in active note\" to freeze live results into portable Markdown.",
+	"thanks": "Hi, I am Michael, a solo developer in Poland. Dataview Snapshot Burn is one of over 100 small plugins that I make. Thank you for keeping your vault notes portable with it.",
+	"related": [
+		{
+			"id": "vault-schema-guard",
+			"name": "Vault Schema Guard",
+			"blurb": "Validate YAML frontmatter against folder and tag schemas with live warnings and batch fixes."
+		}
+	]
+}

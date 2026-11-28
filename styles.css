@@ -1,0 +1,100 @@
+.dvb-status-bar {
+	cursor: pointer;
+}
+
+.dvb-hidden {
+	display: none;
+}
+
+.dvb-muted {
+	color: var(--text-muted);
+	font-size: var(--font-ui-small);
+	margin-top: 0;
+}
+
+.dvb-modal-actions {
+	display: flex;
+	gap: 8px;
+	justify-content: flex-end;
+	margin-top: 16px;
+}
+
+.dvb-diff-list {
+	max-height: 360px;
+	overflow-y: auto;
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+.dvb-diff-card {
+	border: 1px solid var(--background-modifier-border);
+	border-radius: 6px;
+	padding: 8px 10px;
+	background: var(--background-secondary);
+}
+
+.dvb-diff-file {
+	font-weight: 600;
+	margin-bottom: 6px;
+	overflow-wrap: anywhere;
+}
+
+.dvb-diff-pre,
+.dvb-export-pre {
+	margin: 0;
+	padding: 8px;
+	border-radius: 4px;
+	background: var(--background-primary);
+	font-family: var(--font-monospace);
+	font-size: var(--font-ui-smaller);
+	overflow-x: auto;
+	max-height: 300px;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}
+
+.dvb-diff-added {
+	color: var(--color-green);
+}
+
+.dvb-diff-removed {
+	color: var(--color-red);
+}
+
+.dvb-diff-context {
+	color: var(--text-muted);
+}
+
+.dvb-batch-results {
+	max-height: 220px;
+	overflow-y: auto;
+	margin-top: 8px;
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+
+.dvb-batch-row {
+	font-size: var(--font-ui-small);
+	padding: 4px 8px;
+	border-radius: 4px;
+	background: var(--background-secondary);
+	overflow-wrap: anywhere;
+}
+
+.dvb-rules-list {
+	margin-bottom: 12px;
+}
+
+.dvb-pro-card {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	flex-wrap: wrap;
+}
+
+.dvb-pro-card-link {
+	font-size: var(--font-ui-small);
+	text-decoration: underline;
+}

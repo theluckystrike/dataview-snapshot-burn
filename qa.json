@@ -1,0 +1,25 @@
+{
+	"shots": [
+		{
+			"feature": "burn-snapshot",
+			"caption": "Burn a live Dataview TABLE query into a static Markdown table wrapped in HTML comment markers.",
+			"note": "Projects/Overview.md",
+			"commands": ["dataview-snapshot-burn:burn-all-in-active-note"],
+			"wait": 800
+		},
+		{
+			"feature": "diff-preview",
+			"caption": "Preview added and removed snapshot lines before overwriting an existing note.",
+			"note": "Projects/Overview.md",
+			"commands": ["dataview-snapshot-burn:preview-snapshot-diff"],
+			"wait": 800
+		},
+		{
+			"feature": "what-pro",
+			"caption": "The What Pro adds window with interactive demos on sample data.",
+			"note": "Projects/Overview.md",
+			"commands": ["dataview-snapshot-burn:what-pro-adds"],
+			"wait": 800
+		}
+	]
+}
