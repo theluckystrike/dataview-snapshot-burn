@@ -6,8 +6,8 @@ import { showProNoticeWithWhatPro } from './license/github-obsidian';
 export const SPONSORS: SponsorsConfig = {
 	clientId: 'Ov23lic5UPGPZqhBlBGg',
 	sponsorLogin: 'theluckystrike',
-	minMonthlyUsd: 5,
-	oneTimeUsd: 15,
+	minMonthlyUsd: 9,
+	oneTimeUsd: 29,
 	oneTimeMonths: 0,
 	scope: 'read:user',
 };
@@ -15,7 +15,7 @@ export const SPONSORS: SponsorsConfig = {
 export const PRO_UI = {
 	proSummary:
 		'Pro adds vault-wide batch burn and refresh by folder or tag, a diff preview modal before overwriting snapshots, scheduled and on-save refresh rules per note property, and clean Markdown export without markers plus a one-click undo stack.',
-	priceText: 'Sponsor $5 a month, or $15 once. When you have paid $15 in total, Pro stays on.',
+	priceText: 'Sponsor $9 a month, or $29 once. When you have paid $29 in total, Pro stays on.',
 };
 
 export function proGoUrl(surface: string): string {
